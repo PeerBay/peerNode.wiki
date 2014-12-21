@@ -2,10 +2,10 @@
 
 On every boot the system checks if the system has a public ip address addressable from the web so it can start a supernode instance.If yes everything is ok.If not then the system checks if UPNP is enabled on the modem.If yes then it makes a request to the modem to redirect port 50000 to the local ip(if it's already used it increments 50000 by 10 until it finds an unused port).If upnp is disabled then it'll ask the user to either enable it or use a public supernode instance. Whatever happens it stores the supernode instance ip:port for later use on the domain registration or update with tvcouch.
  
-On a new tvcouch node a user enters tvcouch.local for the first time on his browser and he/she is asked to get a p2p domain for his server. For example the user wants to register the domain "myhome.p2p".
+On a new peernode a user enters peer.local for the first time on his browser and he/she is asked to get a p2p domain for his server. For example the user wants to register the domain "myhome.p2p".
 !http://i.imgur.com/Kpob1VG.jpg?1!
-1) "myhome.p2p" is searched on tvcouch server if it is already registered. 
-  1.1) If it isn't then "myhome.p2p" is registered on tvcouch server with a public key that is created with 
+1) "myhome.p2p" is searched on a peerhub server if it is already registered. 
+  1.1) If it isn't then "myhome.p2p" is registered on the peerhub server (and replicated to other peerhubs) with a public key that is created with 
 <pre><code>kadnode-ctl --auth-gen-keys</code></pre> that produces <pre><code>public:aaf55e367307a92a6
 secret:b9d0fae5e67b11k</code></pre>
 and store a json file with a PUT request in the form of <pre><code>{
@@ -21,7 +21,7 @@ a signature is also given with challenge made from tvcouch server that proves th
   1.2) If it is already registered inform the user to choose another domain and go to step 1.
 2) Start kadnode and announce the main domain "myhome.p2p" with the secret key "using the command":https://github.com/mwarning/KadNode/issues/23
 
-<pre><code>kadnode --auth-add-skey "*.myhome.p2p:b9d0fae5e67b11k"</code></pre>
+<pre><code>kadnode --auth-add-skey "myhome.p2p:b9d0fae5e67b11k"</code></pre>
 !http://i.imgur.com/7Xajdpl.jpg?1!
 3) Every time the system's public ip is changed we update the ip field on the tvcouch server and the supernode field if supernode runs locally(dyndns).
 Now if another tvcouch node searches on DHT for "myhome.p2p:aaf55e367307a92a6" then a custom dns entry on the raspberry dns server will be recorded. So if the "myhome.p2p" will redirect to the to the ip of the previous node.
