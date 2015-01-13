@@ -59,11 +59,11 @@ A user can be searched either in a fully decentralized way, or semicentralized ,
 
 * In the fully decentralized way the searcher has to know through a safe communication method the following:
 
-# the domain
-# the domain's public key 
-# the user's name
-# the user's public key
-# the domain's supernode if UPNP on the user is not enabled
+the domain
+the domain's public key 
+the user's name
+the user's public key
+the domain's supernode if UPNP on the user is not enabled
 So the commands needed with the above knowledge are
 <pre><code>
 kadnode-ctl lookup <user>.<domain>.p2p:<domain_public_key>
