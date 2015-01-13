@@ -26,17 +26,17 @@ a signature is also given with challenge made from tvcouch server that proves th
 3) Every time the system's public ip is changed we update the ip field on the tvcouch server and the supernode field if supernode runs locally(dyndns).
 Now if another tvcouch node searches on DHT for "myhome.p2p:aaf55e367307a92a6" then a custom dns entry on the raspberry dns server will be recorded. So if the "myhome.p2p" will redirect to the to the ip of the previous node.
 For a domain lookup there are two ways for the system to find the authorized domain(the domain with the correct public key).
-# The user exchanges the public key through a trusted communication method and then  runs the command<pre><code>kadnode-ctl lookup myhome.p2p:<public_key></code></pre> 
-# The system does a GET request to the tvcouch server for "myhome" and is returned with the json file mentioned above.
+The user exchanges the public key through a trusted communication method and then  runs the command<pre><code>kadnode-ctl lookup myhome.p2p:<public_key></code></pre> 
+ The system does a GET request to the tvcouch server for "myhome" and is returned with the json file mentioned above.
 
 ***
 
 
 *User Registration*  
 When a new user wants to register his name on the configured node he is asked to input a username and a password.If the username already exists on the domain(checks if db named <user> exists) then it rejects the username and informs the user, else with the credentials used:
-# a private and public key is created using the cryptico javascript library. 
-# a new couchdb user and two couchdb databases are created using the username as the database name.The databases are called "<username>" and "public-<username>".The "public-<username>" is a write only database by the user's friends ,that is made possible with "dropbox databases in rcouch":https://github.com/rcouch/rcouch/wiki/Write-only-databases . The first is the users private database that can be read only by him/her and the second is the database that is used for exchanging encrypted messages with other authorized users(friends).
-# the user is asked if he wants to make his/her profile public on tvcouch server so it can be easier and faster to be searched for on the tvcouch server. If yes then a PUT request is made to the users database of the tvcouch server with a json file in the form of 
+ a private and public key is created using the cryptico javascript library. 
+ a new couchdb user and two couchdb databases are created using the username as the database name.The databases are called "<username>" and "public-<username>".The "public-<username>" is a write only database by the user's friends ,that is made possible with "dropbox databases in rcouch":https://github.com/rcouch/rcouch/wiki/Write-only-databases . The first is the users private database that can be read only by him/her and the second is the database that is used for exchanging encrypted messages with other authorized users(friends).
+the user is asked if he wants to make his/her profile public on tvcouch server so it can be easier and faster to be searched for on the tvcouch server. If yes then a PUT request is made to the users database of the tvcouch server with a json file in the form of 
 <pre><code>{
   username:"bill",
   user_public_key:"<user_public_key>",
@@ -45,7 +45,7 @@ When a new user wants to register his name on the configured node he is asked to
   public_data:{any data the user wants to be public such as age,gender etc},
   signature:<secret key challenge answer>
 }</code></pre> 
-# the user is announced as a subdomain on the DHT network with the command
+the user is announced as a subdomain on the DHT network with the command
 <pre><code>kadnode-ctl announce bill.myhome.p2p</code></pre>
 # an edge subprocess to the supernode is started to create a secure encrypted communication tunnel for friend requests that uses the user's public key as the encryption key.This is done by running 
 <pre><code> edge -d n2n-bill -c bill -k <user_public_key> -a y.y.y.y -l xxx.xxx.xxx.xxx:50000</code></pre>
